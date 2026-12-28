@@ -331,3 +331,13 @@ We acknowledge the original project and the contributions of its maintainers.
 This repository is the official public distribution channel for PulseDuty Infrastructure Agent.
 
 It contains release artifacts, installation scripts and deployment configurations. It is not the agent's development source repository.
+
+### Docker API compatibility
+
+Docker container monitoring requires a Docker Engine supporting
+API version 1.40 or newer.
+
+The agent automatically negotiates the Docker API version unless
+an explicit version is configured through the environment.
+
+Docker is not required for other infrastructure metrics.
