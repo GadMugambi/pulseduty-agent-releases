@@ -290,6 +290,16 @@ For manual installation, download the appropriate archive and verify its SHA-256
 
 ## Security
 
+To report a potential security vulnerability, use
+[confidential vulnerability reporting](https://github.com/GadMugambi/pulseduty-agent-releases/security/advisories/new).
+
+See our [Security Policy](./SECURITY.md) for reporting
+instructions and security update guidance.
+
+Do not disclose unpatched vulnerabilities through public
+issues or discussions.
+
+
 - Use HTTPS or a trusted private network for remote monitoring.
 - Restrict agent access using appropriate firewall rules.
 - Use a strong, unique API secret for each installation.
