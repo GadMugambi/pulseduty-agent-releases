@@ -1,0 +1,47 @@
+# Environment files and API secrets
+.env
+.env.*
+!.env.example
+*.env
+*.secret
+*.secret.txt
+pulseduty-agent_api_secret.txt
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local deployment configuration
+values.local.yaml
+values.secret.yaml
+values-secrets.yaml
+compose.override.yml
+docker-compose.override.yml
+
+# Downloaded installation scripts
+install-pulseduty-agent.sh
+install-pulseduty-agent.ps1
+
+# Downloaded binaries and release artifacts
+/pulseduty-agent
+pulseduty-agent.exe
+*.tar.gz
+*.zip
+*.sbom.json
+checksums.txt
+dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.idea/
+.vscode/

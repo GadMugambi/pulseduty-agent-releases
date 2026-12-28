@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.pulseduty.agent</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>YOUR_PATH/pulseduty-agent</string>
+	</array>
+
+	<key>WorkingDirectory</key>
+	<string>YOUR_PATH</string>
+
+	<key>RunAtLoad</key>
+	<true/>
+
+	<key>KeepAlive</key>
+	<true/>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>API_SECRET_FILE</key>
+		<string>/etc/pulseduty-agent/com.pulseduty.agent.secret</string>
+		<key>PORT</key>
+		<string>59232</string>
+		<key>LISTEN</key>
+		<string>0.0.0.0</string>
+		<key>GIN_MODE</key>
+		<string>release</string>
+	</dict>
+
+	<!-- The secret file must belong to this user: sudo chown -R user_name:group_name /etc/pulseduty-agent -->
+	<key>UserName</key>
+	<string>user_name</string>
+
+	<key>GroupName</key>
+	<string>group_name</string>
+
+	<key>StandardOutPath</key>
+	<string>YOUR_PATH/pulseduty-agent.log</string>
+
+	<key>StandardErrorPath</key>
+	<string>YOUR_PATH/pulseduty-agent.error.log</string>
+</dict>
+</plist>

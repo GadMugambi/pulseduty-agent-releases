@@ -1,0 +1,33 @@
+[Unit]
+Description=PulseDuty Infrastructure Agent
+Documentation=https://github.com/GadMugambi/pulseduty-agent-releases#readme
+After=network.target
+
+[Service]
+## TODO: Replace with your binary path
+ExecStart=YOUR_PATH/pulseduty-agent
+WorkingDirectory=YOUR_PATH
+Restart=always
+RestartSec=3
+Type=simple
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+RestrictNamespaces=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+
+## The API secret is read from a file only the service user can read (see the README).
+## Create it with: sudo install -d -m 0700 /etc/pulseduty-agent && openssl rand -hex 32 | sudo tee /etc/pulseduty-agent/pulseduty-agent.secret >/dev/null && sudo chmod 0600 /etc/pulseduty-agent/pulseduty-agent.secret
+## Then give it to the User below, or the service cannot start: sudo chown -R user_name:group_name /etc/pulseduty-agent
+Environment="API_SECRET_FILE=/etc/pulseduty-agent/pulseduty-agent.secret"
+Environment="GIN_MODE=release"
+Environment="LISTEN=0.0.0.0"
+
+## TODO: Replace with your user and group names
+User=user_name
+Group=group_name
+
+[Install]
+WantedBy=multi-user.target
